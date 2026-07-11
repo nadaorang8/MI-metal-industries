@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Font families */
+body {
+  font-family: 'Readex Pro', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-heading {
+  font-family: 'Alexandria', sans-serif;
+}
+
+.font-num {
+  font-family: 'DM Sans', sans-serif;
+  font-feature-settings: 'tnum';
+}
+
+/* Force English numerals everywhere */
+* {
+  font-variant-numeric: lining-nums;
+}
+
+/* Brand color CSS variable - set dynamically from Settings */
+:root {
+  --brand-color: #c10b0b;
+  --brand-color-dark: #9a0909;
+}
+
+/* Print styles - isolate printable content */
+@media print {
+  /* Hide everything by default */
+  body * {
+    visibility: hidden;
+  }
+  /* Show only the print-area and its children */
+  .print-area, .print-area * {
+    visibility: visible;
+  }
+  /* Position print-area at top of page */
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: white !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  /* no-print elements inside print-area are hidden, but print-area itself is never hidden */
+  .no-print {
+    display: none !important;
+  }
+  /* Modals: remove overlay so print-area inside is visible */
+  .modal-overlay {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+  /* Ensure color printing for logo */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Brand-colored buttons */
+.btn-brand {
+  background-color: var(--brand-color);
+  color: white;
+}
+.btn-brand:hover {
+  background-color: var(--brand-color-dark);
+}

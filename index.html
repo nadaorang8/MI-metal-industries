@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>M.I. Metal Industries - نظام إدارة متكامل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // Load branding from localStorage before React renders to prevent FOUC
+      (function () {
+        try {
+          var saved = localStorage.getItem('erp_branding');
+          if (saved) {
+            var b = JSON.parse(saved);
+            if (b.brand_color) {
+              document.documentElement.style.setProperty('--brand-color', b.brand_color);
+              var num = parseInt(b.brand_color.replace('#', ''), 16);
+              var amt = Math.round(2.55 * -20);
+              var R = Math.max(0, Math.min(255, (num >> 16) + amt));
+              var G = Math.max(0, Math.min(255, ((num >> 8) & 0x00ff) + amt));
+              var B = Math.max(0, Math.min(255, (num & 0x0000ff) + amt));
+              document.documentElement.style.setProperty('--brand-color-dark', '#' + ((1 << 24) + (R << 16) + (G << 8) + B).toString(16).slice(1));
+            }
+            if (b.logo) {
+              var link = document.querySelector("link[rel~='icon']") || document.createElement('link');
+              link.rel = 'icon';
+              link.href = b.logo;
+              document.head.appendChild(link);
+            }
+            if (b.name_en) document.title = b.name_en + ' - نظام إدارة متكامل';
+          } else {
+            // First visit: use the known brand color immediately (no orange flash)
+            document.documentElement.style.setProperty('--brand-color', '#c10b0b');
+            document.documentElement.style.setProperty('--brand-color-dark', '#9a0909');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
